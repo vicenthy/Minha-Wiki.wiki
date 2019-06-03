@@ -1,5 +1,5 @@
 # – INDICE
-### [01 – COMANDOS DE MANIPULAÇÃO DE ARQUIVOS E DIRETÓRIOS](https://github.com/vicenthy/Minha-Wiki/wiki/Linux#1--comandos-de-manipula%C3%87%C3%83o-de-arquivos-e-diret%C3%93rios)
+### [01 – COMANDOS DE MANIPULAÇÃO DE ARQUIVOS E DIRETÓRIOS](#11--comando-ls--lista-arquivos-e-o-conteúdo-de-diretórios)
 ### 02 – COMANDOS INFORMATIVOS
 ### 03 – COMANDOS DE INICIALIZACAO E ENCERRAMENTO DO LINUX
 ### 04 – COMANDOS DE CONTROLE DE ACESSO E USUARIOS/GRUPOS

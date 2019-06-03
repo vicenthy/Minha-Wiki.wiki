@@ -1441,91 +1441,120 @@ file -v
 bunzip2 -d nome-do-arquivo.bz2
 
 – Para descompactar arquivos no formato ‘tar’
+```
 tar -xvf nome-do-arquivo.tar
-
+```
 – Para descompactar arquivos no formato ‘tar.gz’
+```
 tar -zxvf nome-do-arquivo.tar.gz
-
+```
 – Para descompactar arquivos no formato ‘tgz’
+```
 gunzip nome-do-arquivo.tgz
-
+```
 – Para descompactar arquivos no formato ‘gz’
+```
 gunzip nome-do-arquivo.gz
 ou
 gzip -d nome-do-arquivo.gz
-
+```
 – Para descompactar arquivos no formato ‘zip’
+```
 unzip nome-do-arquivo.zip
-
+```
 – Para descompactar arquivos no formato ‘rar’
+```
 unrar e nome_do_arquivo.rar
-
+```
 – Para descompactar arquivos no formato ‘Z’
+```
 uncompress nome-do-arquivo.Z
-
+```
 – Exibe uma descrição contendo os nome dos arquivos que estão compactados
 no arquivo ‘files.zip’ testando a integridade do mesmo
+```
 unzip -t files.zip
-
+```
 – Exibe uma descrição contendo os nome dos arquivos, data, hora e tamanho
 que estão compactados no arquivo ‘files.zip’
+```
 unzip -l files.zip
-
+```
 – Exibe uma descrição contendo os nome dos arquivos e seus conteúdos
 (formato TXT) que estão compactados no arquivo ‘files.zip’
+```
 unzip -c files.zip
-
+```
 – Descompacta o arquivo ‘files.zip’ no diretorio ‘/usr’ (opção ‘-d’)
+```
 unzip files.zip -d /usr/
-
+```
 – Descompacta apenas os arquivos que são mais recentes no diretório /usr
+```
 unzip -f files.zip -d /usr
-
+```
 – Descompacta o arquivo ‘files.zip’ mas nunca substituindo arquivos já
 existentes
+```
 unzip -n files.zip
-
+```
 – Descompacta o arquivo ‘files.zip’ substituindo arquivos existentes sem
 perguntar. Tem a função contrária a opção ‘-n’
+```
 unzip -o files.zip
-
+```
 – Permite descompactar arquivos ZIP protegidos por senha
+```
 unzip filez.zip -P senha
 
+```
 – Descompacta arquivos que são mais recentes do que as versões já
 existentes dos mesmos, bem como arquivos que ainda não existem
+```
 unzip -u files.zip
 
+```
 – Exibe o comentário de um arquivo compactado
+```
 unzip -z files.zip
 
+```
 – Descompacta o arquivo ‘files.tar.gz’ no diretorio ‘/usr’ (opção ‘-C’)
+```
 tar -zxvf files.tar.gz -C /usr
-
+```
 – Copia para vários disquetes o arquivo musica1.mp3 solicitando disquetes
 até o termino da cópia
+```
 tar -cvMf /dev/fd0 musica1.mp3
 
+```
 – Restaura o arquivo musica1.mp3 para o diretorio atual
+```
 tar -xvMf /dev/fd0 musica1.mp3
-
+```
 – Exibe o conteúdo do arquivo ‘tar.gz’
+```
 tar -tz file.txt.tar.gz
-
+```
 – Exibe o conteudo do arquivo ‘texto.txt.bz2’
+```
 bzip2 -c texto.txt.bz2
-
+```
 – Exibe o conteúdo do arquivo ‘file7.gz’
+```
 gzip -l file7.gz
-
+```
 – Verifica a integridade do arquivo ‘texto.txt.bz2’
+```
 bzip2 -t texto.txt.bz2
+```
 1.32 – Compactando arquivos
 
 – O comando tar = não é um compactador e sim um ‘arquivador’ (ele junta
 vários arquivos em um só), mas pode ser usado em conjunto com um
 compactador (como o “gzip” ou “zip”) para armazena-los compactados.
-
+```
 tar -c = cria um novo arquivo tar
 tar -t = lista o conteudo do arquivo tar
 tar -x = extrai arquivos de arquivo tar
@@ -1534,7 +1563,6 @@ tar -u = atualiza arquivos compactados no arquivo tar
 tar -f = arquivo de origem/destino
 tar -T = indica quais arquivos irão compor o arquivo criado
 tar -X arquivo = tenta apagar o arquivo dentro de um arquivo compactado
-
 tar -z = filtra o arquivo com gzip (.tar.gz) ou (.tgz)
 tar -j = usa o programa bzip2 para processar os arquivos do tar (.tar.bz2)
 tar -Z = usa o programa compress para processar os arquivos do tar
@@ -1544,7 +1572,7 @@ tar -W = tenta verificar o arquivo gerado pelo tar após grava-lo
 tar -M = cria/lista/extrai arquivos multi-volumes
 tar -u = inclui em um arquivamento existente apenas arquivos que sejam
 mais recentes do que a copia do arquivamento
-
+```
 – Para criar um arquivo chamado ‘backup1.tgz’ contendo os arquivos
 ‘agora1.txt’, ‘agora2.txt’ e ‘agora3.txt’
 tar -cvzf backup1.tgz agora1.txt agora2.txt agora3.txt

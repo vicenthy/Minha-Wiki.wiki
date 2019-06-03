@@ -67,100 +67,131 @@ ls -h
 ls -t
 ```
 – Exibe informações referentes a arquivos e diretorios em colunas
+```
 ls -l
-
+```
 – Exibe apenas arquivos executáveis, ou seja, marcados por um asterisco
 no final do seu nome
+```
 ls -F
-
+```
 – Exibe arquivos de acordo com o tempo do ultimo acesso ao inves
 do tempo de modificacao do mesmo
+```
 ls -u
-
+```
 – Exibe os arquivos na ordem inversa (de z para a)
+```
 ls -r
-
+```
 – Exibe um diretorio e seus respectivos subdiretorios
+```
 ls -R
-
+```
 – Exibe o conteudo do diretorio pelo tamanho do arquivo, no lugar
 de ordem alfabetica, com os maiores arquivos sendo exibidos primeiro
+```
 ls -S
-
+```
 – Exibe o número do inode de cada arquivo/diretorio
+```
 ls -i
-
+```
 – Exibe os arquivos horizontalmente cada um separado por virgula
+```
 ls -m
-
+```
 – Exibe o UID e o GID ao inves do nome/grupo do arquivo
+```
 ls -nl
-
+```
 – Exibe arquivos/diretorios nao exibindo o grupo, apenas o dono
+```
 ls -o
-
+```
 – Exibe os arquivos em colunas, ordenados horizontalmente
+```
 ls -x
-
+```
 – Exibe e ordena o conteudo do diretorio alfabeticamente pela extensao
 (caracteres depois do ultimo “.”) do arquivo. Arquivos sem extensao são
 ordenados primeiramente
+```
 ls -X
-
+```
 – Exibe o nome de cada diretorio com “/” e cada nome de arquivos executaveis
 com “*” em seu final
+```
 ls -F
-
+```
 – Exibe o status do tempo de alteração ao invés do tempo de modificação para
 ordenar (com -t) ou listar (com -l)
+```
 ls -c
-
+```
 – Exibe todos os arquivos com a inicial minuscula contidos dentro da faixa
 entre os caracteres ‘a’ e ‘d’
+```
 ls [a-d]*
-
+```
 – Exibe os arquivos com a inicial entre P e Q, e depois outra entre 1 e 3
+```
 ls [P-Q1-3]*
-
+```
 – Envia o conteudo do comando ls no console atual para o console tty2
+```
 ls > /dev/tty2
-
+```
 – Exibe uma lista de arquivos/diretorios ordenados pela data de criação
+```
 ls -Fltr
-
+```
 – Exibe os arquivos ordenados do menor para o maior
+```
 ls -la | sort +4 -n
-
+```
 – Exibe os arquivos ordenados do maior para o menor
+
+```
 ls -la | sort +4 -nr
-
+```
 – Exibe os arquivos com suas propriedades no estilo do S. O. Windows
+```
 ls -al –full-time
-
+```
 – Exibe todos os arquivos com extensão ‘txt’
+```
 ls -l *.txt
-
+```
 – Exibe todos os arquivos ‘txt’ que contenham a palavra ‘jordam’
+```
 ls -l *.txt | grep jordam
-
+```
 – Exibe um número de quantos arquivos existem em um diretório
+```
 ls -A | wc -l
-
+```
 – Exibe um número de quantos arquivos existem em um diretório
+```
 ls -A -p | sed -e ‘/\//d’ | wc -l
-
+```
 – Exibe um número de quantos diretórios existem em um diretório
+```
 ls -A -p | grep “/” | wc -l
-
+```
 – Para listar em um diretório os arquivos mais velhos
+```
 ls -lt | tail -30
-
+```
 – Para listar os arquivos maiores
+```
 ls -l | sort -n -k 5 | tail -30
-
+```
 – Para procurar os diretórios com a maior quantidade de arquivos
+```
 du -k . | sort -n -k 1 | tail -30
-1.2 – comando rm = remove arquivos e diretorios
+```
+##### 1.2 – comando rm = remove arquivos e diretorios
 
 – Remove o arquivo file1.txt
 rm file1.txt
@@ -201,7 +232,8 @@ O 1º ‘–‘ significa que acabou a lista de argumentos, o que vier na frente
 rm — “–exclude-from=excluir”
 * ou *
 rm — –exclude-from=excluir
-1.3 – comando cp = copia arquivos ou diretorios
+
+##### 1.3 – comando cp = copia arquivos ou diretorios
 
 – Mais utilizado:
 cp -aRdiv
@@ -305,7 +337,7 @@ aspas invertidas sinalizam exatamente isto, que o comando entre aspas
 invertidas serão executados e seu resultado será passado para o comando sendo
 executado
 cp `ls INPUT* | head -n 100` destino
-1.4 – comando cat = exibe o conteúdo de um arquivo
+##### 1.4 – comando cat = exibe o conteúdo de um arquivo
 
 – Exibe o conteudo do arquivo file1.txt
 cat file1.txt
@@ -478,7 +510,7 @@ cat arquivo-com-frases.txt | sed ’30!d’
 
 – Exibir apenas uma determinada linha no arquivo
 cat arquivo | awk -e ‘{if(NR == <numero linha>) { print $0; }’
-1.5 – comando less = exibe o conteudo de um arquivo pausadamente
+##### 1.5 – comando less = exibe o conteudo de um arquivo pausadamente
 
 – Exibe o conteudo do arquivo file1.txt pausadamente
 less file1.txt
@@ -507,13 +539,13 @@ de texto por vez e a seta para baixo faz mover uma linha de texto para baixo
 Para pesquisar retroativamente em um arquivo, uma barra normal(/) seguida de
 uma palavra ou frase pesquisará para frente do texto e um ponto de
 interrogação
-1.6 – comando zless = permite visualizar arquivos TXT que estejam compactados
+##### 1.6 – comando zless = permite visualizar arquivos TXT que estejam compactados
 em um arquivo .gz
 zless file1.gz
-1.7 – comando zmore = permite visualizar arquivos TXT que estejam compactados
+##### 1.7 – comando zmore = permite visualizar arquivos TXT que estejam compactados
 em um arquivo .gz
 zmore file.gz
-1.8 – comando more = exibe o conteúdo de um arquivo pausadamente
+##### 1.8 – comando more = exibe o conteúdo de um arquivo pausadamente
 
 – Exibe pausadamente o conteudo do arquivo file1.txt
 more file1.txt
@@ -521,11 +553,11 @@ more file1.txt
 – Exibe pausadamente o conteudo do arquivo file2.txt e a cada pausa,
 exibe um prompt de opcoes
 more -d file2.txt
-1.9 – comando od = exibe a saída octal de um arquivo binário
+##### 1.9 – comando od = exibe a saída octal de um arquivo binário
 od nome-do-arquivo
-1.10 – comando pwd = exibe o diretório atual que você se encontra
+##### 1.10 – comando pwd = exibe o diretório atual que você se encontra
 pwd
-1.11 – comando mkdir = cria um diretório
+##### 1.11 – comando mkdir = cria um diretório
 
 – Para criar o diretório ‘trabalhos’ na raiz do sistema
 mkdir /trabalhos
@@ -538,7 +570,7 @@ mkdir “Diretorio com espacos”
 
 – Para criar diversos diretórios com apenas um comando
 mkdir /home/{joao,maria,jose,raimundo,antonio}
-1.12 – comando rmdir = deleta um diretorio vazio
+##### 1.12 – comando rmdir = deleta um diretorio vazio
 
 – Deleta o diretório, se estiver vazio
 rmdir /nome-do-diretorio
@@ -548,11 +580,11 @@ rmdir -p /nome-do-diretorio
 
 – Apaga o diretorio se estiver vazio
 rmdir “Diretorio com espacos”
-1.13 – comando clear = limpa o conteúdo atual na tela
+##### 1.13 – comando clear = limpa o conteúdo atual na tela
 clear
 ou
 CTRL + L
-1.14 – comando df = exibe o espaço usado em partições do HD
+##### 1.14 – comando df = exibe o espaço usado em partições do HD
 
 – Exibe os sistemas de arquivos
 df
@@ -569,7 +601,7 @@ df -h
 
 – Exibe o espaco usado em particoes em MB
 df -m
-1.15 – comando free = exibe a memória livre, usada e mais
+##### 1.15 – comando free = exibe a memória livre, usada e mais
 
 – Exibe informações sobre a memória
 free
@@ -580,7 +612,7 @@ free -m
 – Exibe informações sobre a memória atualizando suas informações de 6 em
 6 segundos
 free -s 6
-1.16 – comando du = determina o espaço ocupado pelos arquivos e diretórios
+##### 1.16 – comando du = determina o espaço ocupado pelos arquivos e diretórios
 
 – Exibe o espaço em disco usado pelo diretório atual
 du
@@ -723,7 +755,7 @@ du -s /var/* | sort -n | tail –lines=1
 
 limitação: não dá para deixar a saída do du mais bonitinha, com -h, pois
 senão o sort pira.
-1.17 – comando tree = exibe o conteudo de um diretorio(arquivos/subdiretorios)
+##### 1.17 – comando tree = exibe o conteudo de um diretorio(arquivos/subdiretorios)
 
 – Exibe somente os sub-diretórios
 tree -d
@@ -736,7 +768,7 @@ tree -f
 
 – Exibe as permissões dos arquivos
 tree -p
-1.18 – comando mv = move ou renomeia arquivos e diretórios
+##### 1.18 – comando mv = move ou renomeia arquivos e diretórios
 
 – Renomeia os arquivo file2.txt
 mv file2.txt file55.txt
@@ -769,7 +801,7 @@ seja, avisa antes de sobescrever qualquer arquivo
 
 -u = não sobescreve um arquivo existente se ele possuir a mesma
 hora de modificação ou for mais recente
-1.19 – comando ln = cria links simbolicos para arquivos e diretorios.
+##### 1.19 – comando ln = cria links simbolicos para arquivos e diretorios.
 
 – Existem 2 tipos de links:
 
@@ -825,7 +857,7 @@ no link.
 
 Se for usado um comando de visualização (como o ‘cat’), o arquivo
 original será visualizado.
-1.20 – comando find = procura arquivos/diretorios. O comando find
+##### 1.20 – comando find = procura arquivos/diretorios. O comando find
 pode procurar arquivos/diretorios através de sua data de modificacao
 tamanho etc. O comando find é extremamente poderoso e flexível para
 descobrir arquivos que atendem a determinadas especificações.
@@ -1035,14 +1067,14 @@ que existe um espaço antes do “\;” que fecha a linha de comando. No meu
 exemplo o find vai atuar na árvore abaixo do diretório
 “/home/fabio/diretorio”. Se quiser fazer isso apenas com arquivos, no
 lugar de diretórios, bastaria usar “-type f”.
-1.21 – comando locate = localiza arquivos, sendo que antes de executá-lo
+##### 1.21 – comando locate = localiza arquivos, sendo que antes de executá-lo
 pela primeira vez deve-se usar o comando “updatedb” para criar o banco
 de dados e deve-se executá-lo freqüentemente (sempre que se instalar/remover)
 programas no computador.
 
 – Procura em todos os arquivos pela palavra text1
 locate text1
-1.22 – comando cd = acessa e sai de um diretório
+##### 1.22 – comando cd = acessa e sai de um diretório
 
 – Alterna para o último diretório visitado:
 cd –

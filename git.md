@@ -18,6 +18,9 @@ usar o comando ```git add ```
 usar ```git revert --continue``` para finalizar o rollback
 
 
+user git clone apontando para uma chave especifica
+
+``` --config core.sshCommand="ssh -i ~/location/to/private_ssh_key" ```
 
 
 
